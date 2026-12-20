@@ -3,7 +3,7 @@ const CONFIG = {
   weddingStart: "2027-02-12T20:45:00+05:30",   // Lagna (auspicious time)
   whatsapp: "919830000000",                    // RSVP number, country code, no +
   // Background song: your own MP3 of "Borondala Saaja". Leave musicFile empty to fall back to the YouTube uploads below.
-  musicFile: "assets/borondala-saaja.mp3",
+  musicFile: "borondala-saaja.mp3",
   musicYouTube: ["Z7kpAzbC66E", "gxSW8E3b3Kg"],
   venues: [
     { id: "groom", bn: "বরের বাড়ি", en: "Groom's home",

@@ -185,7 +185,7 @@ function play() {
 function pause() { wantPlay = false; if (audio) audio.pause(); else if (ytReady) yt.pauseVideo(); setPlaying(false); }
 mBtn.addEventListener("click", () => playing ? pause() : play());
 if (CONFIG.musicFiles) {
-  audio = new Audio(); audio.preload = "none"; audio.src = CONFIG.musicFile; audio.loop = true; audio.volume = .7;
+  audio = new Audio(); audio.preload = "none"; audio.src = CONFIG.musicFiles; audio.loop = true; audio.volume = .7;
   audio.addEventListener("pause", () => setPlaying(false)); audio.addEventListener("play", () => setPlaying(true));
   audio.addEventListener("error", () => { dock.classList.add("err"); setPlaying(false); });
   document.querySelector(".yt-wrap")?.remove();

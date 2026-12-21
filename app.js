@@ -3,7 +3,7 @@ const CONFIG = {
   weddingStart: "2027-02-12T20:45:00+05:30",   // Lagna (auspicious time)
   whatsapp: "919830000000",                    // RSVP number, country code, no +
   // Background song: your own MP3 of "Borondala Saaja". Leave musicFile empty to fall back to the YouTube uploads below.
-  musicFile: "borondala-saaja.mp3",
+  musicFiles: ["borondala.mp3","aaj-sajeya.mp3"],
   musicYouTube: ["Z7kpAzbC66E", "gxSW8E3b3Kg"],
   venues: [
     { id: "groom", bn: "বরের বাড়ি", en: "Groom's home",
@@ -62,6 +62,15 @@ const langBtn = document.getElementById("langBtn");
 function setLang(l) {
   root.dataset.lang = l; root.lang = l;
   langBtn.textContent = l === "bn" ? "EN" : "বাং";
+  if (audio) {
+    const wasPlaying = !audio.paused;
+    audio.src = CONFIG.musicFiles[l];
+    audio.load();
+
+    if (wasPlaying) {
+      audio.play().catch(() => setPlaying(false));
+    }
+  }
   tick(); renderMap(currentVenue);
 }
 langBtn.addEventListener("click", () => setLang(lang() === "bn" ? "en" : "bn"));
@@ -175,7 +184,7 @@ function play() {
 }
 function pause() { wantPlay = false; if (audio) audio.pause(); else if (ytReady) yt.pauseVideo(); setPlaying(false); }
 mBtn.addEventListener("click", () => playing ? pause() : play());
-if (CONFIG.musicFile) {
+if (CONFIG.musicFiles) {
   audio = new Audio(); audio.preload = "none"; audio.src = CONFIG.musicFile; audio.loop = true; audio.volume = .7;
   audio.addEventListener("pause", () => setPlaying(false)); audio.addEventListener("play", () => setPlaying(true));
   audio.addEventListener("error", () => { dock.classList.add("err"); setPlaying(false); });
